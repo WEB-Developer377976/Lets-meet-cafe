@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's Meet Cafe — Vesu, Surat</title>
+<meta name="description" content="Let's Meet Cafe, Vesu Surat — A warm cafe where every visit becomes a cherished memory. Coffee, food, desserts & shakes. Open daily 10:30 AM – 11:30 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --espresso: #1a0f0a;
+    --dark-brown: #2d1810;
+    --mid-brown: #5c3621;
+    --warm-tan: #a0714f;
+    --gold: #c9943a;
+    --gold-light: #e8b86d;
+    --cream: #f5ede0;
+    --ivory: #fdf8f0;
+    --text-dark: #1a0f0a;
+    --text-mid: #4a3728;
+    --text-light: #8a6a52;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--ivory); color: var(--text-dark); overflow-x: hidden; }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 4rem;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(26,15,10,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,148,58,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; font-weight: 300; color: var(--cream); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,237,224,0.75); text-decoration: none; transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px;
+    background: var(--gold); transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { padding: 0.5rem 1.4rem; border: 1px solid var(--gold); color: var(--gold) !important; border-radius: 2px; }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--espresso) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* HAMBURGER */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--cream); transition: all 0.3s; }
+  .hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity: 0; }
+  .hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    position: fixed; inset: 0; background: rgba(26,15,10,0.98); z-index: 900;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .mobile-nav.open { opacity: 1; pointer-events: all; }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300;
+    color: var(--cream); text-decoration: none; letter-spacing: 0.04em; transition: color 0.3s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,15,10,0.3) 0%, rgba(26,15,10,0.55) 60%, rgba(26,15,10,0.88) 100%),
+      url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1800&q=85') center/cover no-repeat;
+    transform: scale(1.08);
+    animation: heroZoom 14s ease-out forwards;
+  }
+  @keyframes heroZoom { from { transform: scale(1.08); } to { transform: scale(1.0); } }
+  .hero-content { position: relative; text-align: center; padding: 0 2rem; max-width: 900px; }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem; opacity: 0; animation: fadeUp 1s ease 0.5s forwards;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold); opacity: 0.6; }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem); font-weight: 300; line-height: 0.95;
+    color: var(--cream); letter-spacing: -0.01em;
+    opacity: 0; animation: fadeUp 1s ease 0.8s forwards; margin-bottom: 0.2em;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); font-weight: 400; }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem); font-weight: 300; font-style: italic;
+    color: rgba(245,237,224,0.7); margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 1s ease 1.1s forwards; letter-spacing: 0.03em;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 1s ease 1.4s forwards;
+  }
+  .btn-primary {
+    padding: 0.9rem 2.2rem; background: var(--gold); color: var(--espresso);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0; background: var(--gold-light);
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; z-index: 0;
+  }
+  .btn-primary:hover::before { transform: scaleX(1); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-outline {
+    padding: 0.9rem 2.2rem; background: transparent; color: var(--cream);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid rgba(245,237,224,0.5); cursor: pointer; transition: all 0.3s ease;
+  }
+  .btn-outline:hover { border-color: var(--cream); background: rgba(245,237,224,0.08); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeUp 1s ease 2s forwards;
+  }
+  .hero-scroll span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,237,224,0.4); }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(245,237,224,0.4), transparent); animation: scrollPulse 2s ease infinite; }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; } }
+
+  /* ── BADGES ROW ── */
+  .badges-row {
+    background: var(--dark-brown); padding: 1.6rem 4rem;
+    display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    border-top: 1px solid rgba(201,148,58,0.2);
+  }
+  .badge-item { display: flex; align-items: center; gap: 0.8rem; color: var(--cream); }
+  .badge-item svg { color: var(--gold); flex-shrink: 0; }
+  .badge-item .badge-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(245,237,224,0.5); display: block; }
+  .badge-item .badge-val { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--gold-light); }
+  .badge-divider { width: 1px; height: 36px; background: rgba(201,148,58,0.25); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── SECTIONS COMMON ── */
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 400; line-height: 1.1;
+    color: var(--text-dark); letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--mid-brown); }
+
+  /* ── ABOUT ── */
+  .about-wrapper {
+    background: var(--ivory);
+    padding: 7rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-main { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+  .about-img-accent {
+    position: absolute; bottom: -2.5rem; right: -2.5rem;
+    width: 55%; aspect-ratio: 1/1; object-fit: cover;
+    border: 6px solid var(--ivory);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .about-frame {
+    position: absolute; top: -1rem; left: -1rem; right: 1rem; bottom: 1rem;
+    border: 1px solid var(--gold); opacity: 0.4; pointer-events: none;
+  }
+  .about-text { padding: 2rem 0; }
+  .about-text .section-title { margin-bottom: 1.8rem; }
+  .about-text p { font-size: 1rem; line-height: 1.85; color: var(--text-mid); font-weight: 300; margin-bottom: 1.5rem; }
+  .about-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(92,54,33,0.15); }
+  .stat-item .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .stat-item .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-top: 0.3rem; }
+
+  /* ── MENU ── */
+  #menu {
+    background: var(--espresso); padding: 7rem 4rem; position: relative; overflow: hidden;
+  }
+  #menu::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .menu-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+  .menu-header .section-eyebrow { justify-content: center; }
+  .menu-header .section-eyebrow::before { display: none; }
+  .menu-header .section-title { color: var(--cream); margin-bottom: 1rem; }
+  .menu-header .section-title em { color: var(--gold-light); }
+  .menu-header p { color: rgba(245,237,224,0.55); font-size: 0.95rem; line-height: 1.7; font-weight: 300; }
+
+  .menu-tabs {
+    display: inline-flex; justify-content: center;
+    position: relative; left: 50%; transform: translateX(-50%);
+    border: 1px solid rgba(201,148,58,0.25); border-radius: 2px; overflow: hidden;
+    margin-bottom: 3.5rem;
+  }
+  .menu-tab {
+    padding: 0.7rem 1.8rem; background: transparent; color: rgba(245,237,224,0.5);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all 0.3s;
+    border-right: 1px solid rgba(201,148,58,0.25);
+  }
+  .menu-tab:last-child { border-right: none; }
+  .menu-tab.active { background: var(--gold); color: var(--espresso); }
+  .menu-tab:hover:not(.active) { background: rgba(201,148,58,0.1); color: var(--gold-light); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px; max-width: 1200px; margin: 0 auto 3rem;
+  }
+  .menu-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(201,148,58,0.1);
+    overflow: hidden; cursor: pointer; transition: all 0.4s ease; display: none;
+  }
+  .menu-card.visible { display: block; }
+  .menu-card:hover { background: rgba(201,148,58,0.06); border-color: rgba(201,148,58,0.3); transform: translateY(-3px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .menu-card-img-wrap { overflow: hidden; }
+  .menu-card-img {
+    width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block;
+    filter: brightness(0.85) saturate(0.9); transition: filter 0.4s ease, transform 0.6s ease;
+  }
+  .menu-card:hover .menu-card-img { filter: brightness(0.95) saturate(1.1); transform: scale(1.04); }
+  .menu-card-body { padding: 1.4rem; }
+  .menu-card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--cream); margin-bottom: 0.4rem; }
+  .menu-card-desc { font-size: 0.82rem; color: rgba(245,237,224,0.45); line-height: 1.6; font-weight: 300; margin-bottom: 1rem; }
+  .menu-card-footer { display: flex; justify-content: space-between; align-items: center; }
+  .menu-card-price { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold); font-weight: 600; }
+  .menu-badge { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.6rem; border: 1px solid rgba(201,148,58,0.4); color: var(--gold); border-radius: 20px; }
+  .menu-note {
+    text-align: center; color: rgba(245,237,224,0.35); font-size: 0.82rem; font-style: italic;
+    padding-top: 1.5rem; border-top: 1px solid rgba(201,148,58,0.12);
+    max-width: 500px; margin: 0 auto;
+  }
+  .menu-note a { color: var(--gold-light); text-decoration: underline; font-style: normal; }
+
+  /* ── GALLERY ── */
+  #gallery { padding: 7rem 4rem; background: var(--cream); overflow: hidden; }
+  .gallery-header {
+    max-width: 1200px; margin: 0 auto 4rem;
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .gallery-header p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; max-width: 400px; font-weight: 300; }
+  .gallery-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 280px 280px; gap: 0.75rem;
+  }
+  .gallery-item { overflow: hidden; position: relative; cursor: pointer; }
+  .gallery-item:nth-child(1) { grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.4s;
+    filter: brightness(0.9) saturate(0.85);
+  }
+  .gallery-item:hover img { transform: scale(1.06); filter: brightness(1.0) saturate(1.1); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,15,10,0.75) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.4s; display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--cream); font-weight: 300; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 9000; background: rgba(10,5,3,0.96);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.35s;
+  }
+  .lightbox.active { opacity: 1; pointer-events: all; }
+  .lightbox img { max-width: 90vw; max-height: 88vh; object-fit: contain; border: 1px solid rgba(201,148,58,0.3); box-shadow: 0 30px 100px rgba(0,0,0,0.8); }
+  .lightbox-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    background: none; border: none; color: rgba(245,237,224,0.6);
+    font-size: 2rem; cursor: pointer; transition: color 0.3s; line-height: 1; font-family: 'DM Sans', sans-serif; font-weight: 300;
+  }
+  .lightbox-close:hover { color: var(--gold); }
+
+  /* ── REVIEWS ── */
+  #vibe { background: var(--ivory); padding: 7rem 4rem; text-align: center; }
+  .vibe-header { max-width: 600px; margin: 0 auto 4rem; }
+  .vibe-header .section-eyebrow { justify-content: center; }
+  .vibe-header .section-eyebrow::before { display: none; }
+  .vibe-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .vibe-card {
+    background: var(--white); padding: 2.5rem 2rem; text-align: left;
+    border: 1px solid rgba(92,54,33,0.1); position: relative; transition: all 0.4s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  }
+  .vibe-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-color: rgba(201,148,58,0.25); }
+  .vibe-quote-mark { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700; color: var(--gold); opacity: 0.15; line-height: 0.7; margin-bottom: 1rem; display: block; }
+  .vibe-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; line-height: 1.7; color: var(--text-mid); margin-bottom: 1.5rem; }
+  .vibe-author { display: flex; align-items: center; gap: 0.8rem; }
+  .vibe-avatar {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--espresso); flex-shrink: 0;
+  }
+  .vibe-author-info .name { font-size: 0.82rem; font-weight: 500; color: var(--text-dark); }
+  .vibe-author-info .stars { display: flex; gap: 2px; margin-top: 3px; }
+  .vibe-author-info .stars svg { color: var(--gold); }
+  .rating-badge {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: var(--dark-brown); padding: 1rem 1.8rem; margin-top: 3rem;
+  }
+  .rating-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .rating-label { font-size: 0.72rem; color: rgba(245,237,224,0.55); letter-spacing: 0.06em; display: block; margin-top: 2px; }
+
+  /* ── VISIT ── */
+  #visit { display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; }
+  .visit-info {
+    background: var(--dark-brown); padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center; position: relative;
+  }
+  .visit-info::after {
+    content: ''; position: absolute; top: 4rem; bottom: 4rem; right: 0; width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,148,58,0.3), transparent);
+  }
+  .visit-info .section-title { color: var(--cream); margin-bottom: 2.5rem; margin-top: 0.5rem; }
+  .visit-info .section-title em { color: var(--gold-light); }
+  .info-block { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(201,148,58,0.12); }
+  .info-block:last-of-type { border-bottom: none; margin-bottom: 0; }
+  .info-label { display: flex; align-items: center; gap: 0.7rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.7rem; }
+  .info-value { color: var(--cream); font-size: 0.95rem; line-height: 1.65; font-weight: 300; }
+  .info-value a { color: var(--gold-light); text-decoration: none; transition: color 0.3s; }
+  .info-value a:hover { color: var(--gold); }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.5rem; }
+  .hours-row { display: flex; justify-content: space-between; align-items: center; padding: 0.25rem 0; border-bottom: 1px solid rgba(201,148,58,0.06); }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { font-size: 0.8rem; letter-spacing: 0.05em; color: rgba(245,237,224,0.45); }
+  .hours-row .time { font-size: 0.85rem; color: rgba(245,237,224,0.75); }
+  .visit-map { position: relative; }
+  .visit-map iframe { width: 100%; height: 100%; min-height: 500px; border: none; filter: grayscale(0.15) contrast(1.05); display: block; }
+  .map-overlay-badge {
+    position: absolute; top: 1.5rem; left: 1.5rem;
+    background: rgba(26,15,10,0.92); backdrop-filter: blur(8px);
+    border: 1px solid rgba(201,148,58,0.3); padding: 0.9rem 1.2rem;
+  }
+  .map-overlay-badge .mob-title { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold-light); margin-bottom: 0.2rem; }
+  .map-overlay-badge .mob-sub { font-size: 0.75rem; color: rgba(245,237,224,0.55); font-weight: 300; }
+
+  /* ── CTA STRIP ── */
+  #cta-strip {
+    background: var(--gold); padding: 4rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+  }
+  .cta-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 400; color: var(--espresso); line-height: 1.2; }
+  .cta-text em { font-style: italic; }
+  .btn-dark {
+    padding: 0.9rem 2.2rem; background: var(--espresso); color: var(--cream);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.3s; white-space: nowrap;
+  }
+  .btn-dark:hover { background: var(--dark-brown); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--espresso); padding: 5rem 4rem 2.5rem; position: relative; }
+  footer::before {
+    content: ''; position: absolute; top: 0; left: 4rem; right: 4rem; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,148,58,0.4), transparent);
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 4rem; margin-bottom: 4rem; }
+  .footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold-light); text-decoration: none; display: inline-block; margin-bottom: 1rem; }
+  .footer-brand .logo span { font-style: italic; font-weight: 300; color: var(--cream); }
+  .footer-brand p { font-size: 0.88rem; color: rgba(245,237,224,0.4); line-height: 1.7; font-weight: 300; max-width: 260px; }
+  .footer-col h4 { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; font-weight: 500; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li + li { margin-top: 0.65rem; }
+  .footer-col ul a { font-size: 0.88rem; color: rgba(245,237,224,0.45); text-decoration: none; transition: color 0.3s; font-weight: 300; }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-contact p { font-size: 0.88rem; color: rgba(245,237,224,0.5); line-height: 1.7; font-weight: 300; margin-bottom: 0.5rem; }
+  .footer-contact a { color: var(--gold-light); text-decoration: none; transition: color 0.3s; }
+  .footer-contact a:hover { color: var(--gold); }
+  .footer-bottom { padding-top: 2rem; border-top: 1px solid rgba(201,148,58,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(245,237,224,0.25); font-weight: 300; }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 36px; height: 36px; border: 1px solid rgba(201,148,58,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(245,237,224,0.4); text-decoration: none; transition: all 0.3s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,148,58,0.08); }
+
+  /* ── FLOATING STATUS ── */
+  .open-status {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 500;
+    background: rgba(26,15,10,0.92); backdrop-filter: blur(8px);
+    border: 1px solid rgba(201,148,58,0.4); padding: 0.75rem 1.2rem;
+    display: flex; align-items: center; gap: 0.7rem;
+    cursor: pointer; transition: transform 0.3s; box-shadow: 0 8px 30px rgba(0,0,0,0.4); text-decoration: none;
+  }
+  .open-status:hover { transform: translateY(-2px); }
+  .open-dot { width: 8px; height: 8px; border-radius: 50%; background: #4caf50; animation: pulseDot 2s ease infinite; flex-shrink: 0; }
+  .open-dot.closed { background: #f44336; animation: none; }
+  @keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,80,0.4); } 50% { box-shadow: 0 0 0 6px rgba(76,175,80,0); } }
+  .open-status-text .status-label { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #4caf50; font-weight: 500; display: block; }
+  .open-status-text .status-label.closed { color: #f44336; }
+  .open-status-text .status-sub { color: rgba(245,237,224,0.4); font-size: 0.68rem; display: block; margin-top: 1px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1100px) {
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .vibe-cards { grid-template-columns: 1fr; max-width: 500px; }
+    .about-wrapper { padding: 5rem 2.5rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .about-img-accent { right: -1rem; bottom: -1.5rem; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #menu, #gallery, #vibe { padding: 5rem 1.5rem; }
+    .about-wrapper { padding: 5rem 1.5rem; }
+    #visit { grid-template-columns: 1fr; }
+    .visit-info { padding: 4rem 2rem; }
+    .visit-info::after { display: none; }
+    .visit-map iframe { min-height: 350px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(1) { grid-row: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .footer-top { grid-template-columns: 1fr; gap: 2.5rem; }
+    #cta-strip { padding: 3rem 2rem; text-align: center; justify-content: center; }
+    .badges-row { padding: 1.5rem; gap: 1.5rem; }
+    .badge-divider { display: none; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .hours-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .gallery-item:nth-child(4) { grid-column: span 1; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .menu-tabs { flex-wrap: wrap; width: calc(100% - 3rem); transform: none; left: 0; }
+    .gallery-item { min-height: 240px; }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#menu" onclick="closeMobileNav()">Menu</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#vibe" onclick="closeMobileNav()">Reviews</a>
+  <a href="#visit" onclick="closeMobileNav()">Visit Us</a>
+</nav>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Let's <span>Meet</span> Cafe</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#vibe">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="tel:07990810401" class="nav-cta">Reserve</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. Vesu, Surat</div>
+    <h1 class="hero-title">Let's <em>Meet</em><br>Cafe</h1>
+    <p class="hero-subtitle">Where every visit becomes a cherished memory</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary"><span>Explore Menu</span></a>
+      <a href="#visit" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- BADGES -->
+<div class="badges-row">
+  <div class="badge-item">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>
+    <div><span class="badge-label">Google Rating</span><span class="badge-val">4.4 / 5.0</span></div>
+  </div>
+  <div class="badge-divider"></div>
+  <div class="badge-item">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z"/></svg>
+    <div><span class="badge-label">Budget per Person</span><span class="badge-val">₹200 – ₹400</span></div>
+  </div>
+  <div class="badge-divider"></div>
+  <div class="badge-item">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+    <div><span class="badge-label">Open Daily</span><span class="badge-val">10:30 AM – 11:30 PM</span></div>
+  </div>
+  <div class="badge-divider"></div>
+  <div class="badge-item">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+    <div><span class="badge-label">Location</span><span class="badge-val">Vesu, Surat</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-wrapper">
+  <section id="about">
+    <div class="about-img-wrap reveal">
+      <div class="about-frame"></div>
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=700&q=85" alt="Let's Meet Cafe interior — cozy seating" loading="lazy">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=85" alt="Freshly brewed coffee" loading="lazy">
+    </div>
+    <div class="about-text reveal">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">A place to <em>pause,<br>connect</em> &amp; savour</h2>
+      <p>Nestled in the heart of Vesu, Surat, Let's Meet Cafe is more than just a place to eat — it's a haven where conversations flow as freely as freshly brewed coffee. From the moment you walk in, the warm aroma and welcoming ambience make you feel right at home.</p>
+      <p>Whether you're catching up with friends, hosting a quiet work session, or simply treating yourself, we craft every dish and beverage with genuine care. Explore our thoughtfully curated menu — from aromatic coffees to indulgent desserts and hearty bites.</p>
+      <div class="about-stats">
+        <div class="stat-item"><div class="stat-num">4.4</div><div class="stat-label">Google Stars</div></div>
+        <div class="stat-item"><div class="stat-num">13h</div><div class="stat-label">Open Daily</div></div>
+        <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Happy Reviews</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div class="section-eyebrow">Curated Selections</div>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+    <p>Handcrafted beverages, artisan bites &amp; indulgent desserts — every item prepared fresh, with love.</p>
+  </div>
+
+  <div class="menu-tabs" role="tablist">
+    <button class="menu-tab active" data-cat="all">All</button>
+    <button class="menu-tab" data-cat="coffee">Coffee</button>
+    <button class="menu-tab" data-cat="food">Food</button>
+    <button class="menu-tab" data-cat="desserts">Desserts</button>
+    <button class="menu-tab" data-cat="shakes">Shakes</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <!-- COFFEE -->
+    <div class="menu-card visible" data-cat="coffee">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Classic Espresso" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Classic Espresso</div>
+        <div class="menu-card-desc">Rich, bold single-origin espresso with a velvety crema — the heart of every great coffee.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹120</span><span class="menu-badge">Best Seller</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="coffee">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=500&q=80" alt="Signature Cappuccino" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Signature Cappuccino</div>
+        <div class="menu-card-desc">Perfectly frothed steamed milk atop a double shot, dusted with fine cocoa powder.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹180</span><span class="menu-badge">Popular</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="coffee">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" alt="Cold Brew Coffee" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Cold Brew</div>
+        <div class="menu-card-desc">Smooth 12-hour cold-steeped coffee served over ice — bold, low-acid, supremely refreshing.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹200</span><span class="menu-badge">Seasonal</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="coffee">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=500&q=80" alt="Cafe Latte" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Cafe Latte</div>
+        <div class="menu-card-desc">Silky steamed milk with a rich espresso base, topped with a delicate foam layer.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹170</span><span class="menu-badge">Classic</span></div>
+      </div>
+    </div>
+
+    <!-- FOOD -->
+    <div class="menu-card visible" data-cat="food">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1619096252214-ef06c45683e3?w=500&q=80" alt="Grilled Bruschetta" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Grilled Bruschetta</div>
+        <div class="menu-card-desc">Toasted sourdough, fresh tomato bruschetta, basil oil drizzle and shaved parmesan.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹220</span><span class="menu-badge">Veg</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="food">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80" alt="Club Sandwich" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Club Sandwich</div>
+        <div class="menu-card-desc">Triple-decker loaded with grilled chicken, crispy bacon, lettuce and house mayo.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹280</span><span class="menu-badge">Chef's Pick</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="food">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1544510808-91bc1e8f8e3e?w=500&q=80" alt="Penne Arrabbiata" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Penne Arrabbiata</div>
+        <div class="menu-card-desc">Al dente penne in a spicy tomato-garlic sauce, finished with fresh herbs and EVOO.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹300</span><span class="menu-badge">Veg</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="food">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1528736235302-52922df5c122?w=500&q=80" alt="Loaded Fries" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Loaded Fries</div>
+        <div class="menu-card-desc">Crispy golden fries piled with cheese sauce, jalapeños, and signature cafe seasoning.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹240</span><span class="menu-badge">Sharing</span></div>
+      </div>
+    </div>
+
+    <!-- DESSERTS -->
+    <div class="menu-card visible" data-cat="desserts">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=500&q=80" alt="NY Cheesecake" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">NY Cheesecake</div>
+        <div class="menu-card-desc">Thick, creamy New York-style cheesecake on a buttery graham crust with berry coulis.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹240</span><span class="menu-badge">Must Try</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="desserts">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80" alt="Warm Choco Brownie" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Warm Choco Brownie</div>
+        <div class="menu-card-desc">Fudgy dark chocolate brownie served warm with a generous scoop of vanilla bean gelato.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹200</span><span class="menu-badge">Hot</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="desserts">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=500&q=80" alt="Belgian Waffle" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Belgian Waffle</div>
+        <div class="menu-card-desc">Golden crispy waffle topped with fresh cream, seasonal fruits and a drizzle of maple syrup.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹260</span><span class="menu-badge">New</span></div>
+      </div>
+    </div>
+
+    <!-- SHAKES -->
+    <div class="menu-card visible" data-cat="shakes">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500&q=80" alt="Thick Choco Shake" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Thick Choco Shake</div>
+        <div class="menu-card-desc">House-blended dark chocolate milkshake crowned with whipped cream and cocoa dusting.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹220</span><span class="menu-badge">Favourite</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="shakes">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=500&q=80" alt="Strawberry Dream Shake" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Strawberry Dream</div>
+        <div class="menu-card-desc">Fresh strawberry milkshake with real fruit, creamy vanilla swirls and a light sweetness.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹200</span><span class="menu-badge">Fresh</span></div>
+      </div>
+    </div>
+    <div class="menu-card visible" data-cat="shakes">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1625938144755-652e08e359b7?w=500&q=80" alt="Oreo Shake" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Oreo Shake</div>
+        <div class="menu-card-desc">Creamy vanilla milkshake blended with crushed Oreos and finished with extra cookie crumble.</div>
+        <div class="menu-card-footer"><span class="menu-card-price">₹230</span><span class="menu-badge">Crowd Fav</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="menu-note reveal">
+    These are representative items — visit us or call for today's full offerings.
+    <a href="https://bit.ly/2ZmhJJI" target="_blank" rel="noopener">View full menu on Google Maps &rarr;</a>
+  </p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="section-eyebrow">Visual Diary</div>
+      <h2 class="section-title">The <em>Ambience</em></h2>
+    </div>
+    <p>Warm lights, cozy corners, artful brews — every visit is a moment worth remembering.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1400&q=90')">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Cafe interior — warm lighting and wooden accents" loading="lazy">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">The Main Space</span></div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=90')">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Latte art close-up" loading="lazy">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Latte Art</span></div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1400&q=90')">
+      <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=80" alt="Cozy cafe seating area" loading="lazy">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Cozy Seating</span></div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1400&q=90')">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1000&q=80" alt="The coffee bar" loading="lazy">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">The Coffee Bar</span></div>
+    </div>
+    <div class="gallery-item reveal" onclick="openLightbox('https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1400&q=90')">
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&q=80" alt="Desserts and sweet indulgence" loading="lazy">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Sweet Indulgence</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+  <img id="lightboxImg" src="" alt="Gallery image">
+</div>
+
+<!-- REVIEWS -->
+<section id="vibe">
+  <div class="vibe-header reveal">
+    <div class="section-eyebrow">Guest Stories</div>
+    <h2 class="section-title">What People <em>Say</em></h2>
+  </div>
+  <div class="vibe-cards">
+    <div class="vibe-card reveal">
+      <span class="vibe-quote-mark">"</span>
+      <p class="vibe-text">The ambience at Let's Meet Cafe is absolutely gorgeous. Visited on a weeknight and it was the perfect vibe — warm lights, great music, and the cappuccino was outstanding.</p>
+      <div class="vibe-author">
+        <div class="vibe-avatar">P</div>
+        <div class="vibe-author-info">
+          <span class="name">Priya S.</span>
+          <div class="stars">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vibe-card reveal">
+      <span class="vibe-quote-mark">"</span>
+      <p class="vibe-text">Tried the Warm Choco Brownie with their cold brew — absolute perfection. The staff was incredibly friendly and the setting is Instagrammable in the best way possible!</p>
+      <div class="vibe-author">
+        <div class="vibe-avatar">A</div>
+        <div class="vibe-author-info">
+          <span class="name">Arjun M.</span>
+          <div class="stars">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vibe-card reveal">
+      <span class="vibe-quote-mark">"</span>
+      <p class="vibe-text">Been coming here for months and it never disappoints. Great for dates, group hangouts, or solo work sessions. The NY Cheesecake alone is worth the visit — truly spectacular.</p>
+      <div class="vibe-author">
+        <div class="vibe-avatar">S</div>
+        <div class="vibe-author-info">
+          <span class="name">Sneha K.</span>
+          <div class="stars">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#8a6a52"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="rating-badge">
+      <span class="rating-num">4.4</span>
+      <div>
+        <div style="display:flex;gap:3px;margin-bottom:4px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9943a"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9943a"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9943a"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9943a"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#5c3621"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span class="rating-label">Google Reviews &middot; Vesu, Surat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" style="padding:0;">
+  <div class="visit-info">
+    <div class="section-eyebrow">Find Us</div>
+    <h2 class="section-title">Come <em>Visit<br>Us</em> Today</h2>
+
+    <div class="info-block">
+      <div class="info-label">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>
+        Address
+      </div>
+      <div class="info-value">
+        G-5, Safal Square,<br>
+        Udhana - Magdalla Rd, Vesu,<br>
+        Surat, Gujarat 395007<br>
+        <a href="https://maps.app.goo.gl/yJo4E9VCydYRD1QU9" target="_blank" rel="noopener" style="font-size:0.82rem;display:inline-block;margin-top:0.5rem;">Get Directions &rarr;</a>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-label">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+        Hours
+      </div>
+      <div class="info-value">
+        <div class="hours-grid">
+          <div class="hours-row"><span class="day">Monday</span><span class="time">10:30 AM – 11:30 PM</span></div>
+          <div class="hours-row"><span class="day">Tuesday</span><span class="time">10:30 AM – 11:30 PM</span></div>
+          <div class="hours-row"><span class="day">Wednesday</span><span class="time">10:30 AM – 11:30 PM</span></div>
+          <div class="hours-row"><span class="day">Thursday</span><span class="time">10:30 AM – 11:30 PM</span></div>
+          <div class="hours-row"><span class="day">Friday</span><span class="time">10:30 AM – 11:30 PM</span></div>
+          <div class="hours-row"><span class="day">Saturday</span><span class="time">10:30 AM – 11:30 PM</span></div>
+          <div class="hours-row"><span class="day">Sunday</span><span class="time">10:30 AM – 11:30 PM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-label">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+        Phone
+      </div>
+      <div class="info-value"><a href="tel:07990810401">079908 10401</a></div>
+    </div>
+
+    <div class="info-block" style="border-bottom:none;">
+      <div class="info-label">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"/></svg>
+        Full Menu
+      </div>
+      <div class="info-value"><a href="https://bit.ly/2ZmhJJI" target="_blank" rel="noopener">View on Google Maps &rarr;</a></div>
+    </div>
+  </div>
+
+  <div class="visit-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3720.8!2d72.8311!3d21.1517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04d870cb497dd%3A0x923e785425ce6cd5!2sLet&#39;s%20Meet%20Cafe!5e0!3m2!1sen!2sin!4v1"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Let's Meet Cafe Location — Vesu, Surat">
+    </iframe>
+    <div class="map-overlay-badge">
+      <div class="mob-title">Let's Meet Cafe</div>
+      <div class="mob-sub">Safal Square, Vesu, Surat</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div id="cta-strip">
+  <p class="cta-text">Ready to <em>meet</em> your next<br>favourite cafe moment?</p>
+  <a href="tel:07990810401" class="btn-dark">Call to Reserve</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">Let's <span>Meet</span> Cafe</a>
+      <p>A warm, welcoming space in the heart of Vesu, Surat — crafting memories one cup at a time.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#vibe">Reviews</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <ul>
+        <li><a>Mon – Sun</a></li>
+        <li><a>10:30 AM – 11:30 PM</a></li>
+        <li><a style="margin-top:0.8rem;display:block;color:var(--gold);opacity:0.7;">Open Every Day</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact footer-col">
+      <h4>Contact</h4>
+      <p><a href="tel:07990810401">079908 10401</a></p>
+      <p>G-5, Safal Square,<br>Udhana - Magdalla Rd,<br>Vesu, Surat 395007</p>
+      <p style="margin-top:1rem;"><a href="https://bit.ly/2ZmhJJI" target="_blank" rel="noopener">View Full Menu &rarr;</a></p>
+      <p><a href="https://maps.app.goo.gl/yJo4E9VCydYRD1QU9" target="_blank" rel="noopener">Get Directions &rarr;</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Let's Meet Cafe, Surat. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" title="Instagram" aria-label="Instagram">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="https://maps.app.goo.gl/yJo4E9VCydYRD1QU9" target="_blank" rel="noopener" class="social-link" title="Google Maps" aria-label="Google Maps">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+          <path stroke-linecap="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+        </svg>
+      </a>
+      <a href="tel:07990810401" class="social-link" title="Call Us" aria-label="Phone">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING OPEN STATUS -->
+<a href="tel:07990810401" class="open-status" id="openStatus" aria-label="Call us">
+  <div class="open-dot" id="statusDot"></div>
+  <div class="open-status-text">
+    <span class="status-label" id="statusLabel">Open Now</span>
+    <span class="status-sub">10:30 AM – 11:30 PM</span>
+  </div>
+</a>
+
+<script>
+  // ── NAVBAR SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── MOBILE NAV ──
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobileNav');
+    const hb = document.getElementById('hamburger');
+    nav.classList.toggle('open');
+    hb.classList.toggle('active');
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('active');
+  }
+
+  // ── MENU TABS ──
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      document.querySelectorAll('.menu-card').forEach(card => {
+        card.classList.toggle('visible', cat === 'all' || card.dataset.cat === cat);
+      });
+    });
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── LIGHTBOX ──
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── OPEN/CLOSED STATUS (IST aware) ──
+  function updateOpenStatus() {
+    // Get current time in IST (UTC+5:30)
+    const now = new Date();
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const ist = new Date(utc + 5.5 * 3600000);
+    const totalMin = ist.getHours() * 60 + ist.getMinutes();
+    const openMin = 10 * 60 + 30;   // 10:30 AM
+    const closeMin = 23 * 60 + 30;  // 11:30 PM
+    const isOpen = totalMin >= openMin && totalMin < closeMin;
+
+    const dot = document.getElementById('statusDot');
+    const label = document.getElementById('statusLabel');
+    if (!isOpen) {
+      dot.classList.add('closed');
+      label.textContent = 'Closed Now';
+      label.classList.add('closed');
+    } else {
+      dot.classList.remove('closed');
+      label.textContent = 'Open Now';
+      label.classList.remove('closed');
+    }
+  }
+  updateOpenStatus();
+  setInterval(updateOpenStatus, 60000);
+
+  // ── SMOOTH SCROLL FOR ANCHOR LINKS ──
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
